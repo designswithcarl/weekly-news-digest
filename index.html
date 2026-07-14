@@ -1,0 +1,1469 @@
+<title>Weekly News Digest</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --page:        #f9f9f7;
+    --surface:     #fcfcfb;
+    --surface-2:   #f2f1ee;
+    --text-1:      #0b0b0b;
+    --text-2:      #52514e;
+    --text-muted:  #898781;
+    --gridline:    #e1e0d9;
+    --border:      rgba(11,11,11,0.10);
+    --good:        #0ca30c;
+    --good-bg:     #e7f6e7;
+    --shadow:      0 1px 2px rgba(11,11,11,0.04);
+
+    /* categorical — used only for the per-category badge accent, never for body text */
+    --cat-1: #2a78d6; /* blue */
+    --cat-2: #1baf7a; /* aqua */
+    --cat-3: #eda100; /* yellow */
+    --cat-4: #008300; /* green */
+    --cat-5: #4a3aa7; /* violet */
+    --cat-6: #e34948; /* red */
+    --cat-7: #e87ba4; /* magenta */
+    --cat-8: #eb6834; /* orange */
+
+    --critical:    #d03b3b;
+    --critical-bg: #fbe9e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page:        #0d0d0d;
+      --surface:     #1a1a19;
+      --surface-2:   #232322;
+      --text-1:      #ffffff;
+      --text-2:      #c3c2b7;
+      --text-muted:  #8f8d86;
+      --gridline:    #2c2c2a;
+      --border:      rgba(255,255,255,0.10);
+      --good:        #0ca30c;
+      --good-bg:     #123312;
+      --shadow:      none;
+
+      --cat-1: #3987e5;
+      --cat-2: #199e70;
+      --cat-3: #c98500;
+      --cat-4: #008300;
+      --cat-5: #9085e9;
+      --cat-6: #e66767;
+      --cat-7: #d55181;
+      --cat-8: #d95926;
+
+      --critical:    #e66767;
+      --critical-bg: #341a1a;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--page);
+    color: var(--text-1);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    padding: 32px 24px 64px;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  header.page-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .version-tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .last-updated {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .error-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--critical) 35%, var(--border));
+    background: var(--critical-bg);
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+
+  .error-banner[hidden] { display: none; }
+
+  .error-banner-headline {
+    margin: 0;
+    font-weight: 700;
+    color: var(--text-1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .error-banner-headline .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--critical);
+    flex: none;
+  }
+
+  .error-details summary {
+    cursor: pointer;
+    color: var(--text-2);
+    font-size: 12.5px;
+  }
+
+  .error-details ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  /* ---- Year / Month filter chips ---- */
+  .filter-group {
+    margin-bottom: 14px;
+  }
+
+  .filter-group-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 0 0 6px;
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-chip {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .filter-chip[aria-pressed="true"] {
+    background: var(--text-1);
+    color: var(--page);
+    border-color: var(--text-1);
+  }
+
+  .filter-chip .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--chip-color, var(--text-muted));
+    flex: none;
+    display: inline-block;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+
+  .filter-bar-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .clear-filters-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .clear-filters-btn:hover {
+    color: var(--text-1);
+  }
+
+  .clear-filters-btn[hidden] {
+    display: none;
+  }
+
+  .filter-result-count {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ---- Search ---- */
+  .search-input {
+    width: 100%;
+    max-width: 360px;
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-1);
+  }
+
+  .search-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .search-input:focus {
+    outline: 2px solid var(--text-1);
+    outline-offset: 1px;
+  }
+
+  .filter-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin: -6px 0 16px;
+  }
+
+  .filter-hint[hidden] { display: none; }
+
+  /* ---- "Today" badge — shown inline on whichever day-section in the Daily
+     archive matches today's date (Pacific), rather than a separate pinned
+     section. `topToday` was retired in news-data.js in favor of `days[]`;
+     the most recent day already surfaces first in the Daily tab's own
+     archive (see the schema note there). ---- */
+  .today-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--good-bg);
+    color: var(--good);
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* ---- Daily / Weekly tabs — same interaction language (role="tablist" +
+     .view/.view.active panel swap) as the Agent Status Dashboard's own
+     view-toggle, reused here for visual consistency across the two pages
+     (different codebase/file, same pattern). ---- */
+  .view-toggle {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    margin-bottom: 20px;
+  }
+
+  .view-toggle button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .view-toggle button[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--text-1);
+    box-shadow: var(--shadow);
+  }
+
+  .view {
+    display: none;
+  }
+
+  .view.active {
+    display: block;
+  }
+
+  /* ---- Month groups (collapsible archive grouping) ---- */
+  .month-group {
+    margin-bottom: 20px;
+  }
+
+  .month-group-summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--gridline);
+    margin-bottom: 14px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .month-group-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .month-group-summary::marker {
+    content: '';
+  }
+
+  .month-group-summary::before {
+    content: '▸';
+    display: inline-block;
+    font-size: 10px;
+    color: var(--text-muted);
+    transition: transform 0.15s ease;
+  }
+
+  details[open] > .month-group-summary::before {
+    transform: rotate(90deg);
+  }
+
+  .month-group-count {
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  /* ---- Week sections (Weekly tab) / Day sections (Daily tab) — identical
+     visual treatment, so both selectors share one rule set. ---- */
+  .week-section,
+  .day-section {
+    margin-bottom: 28px;
+  }
+
+  .week-section-head,
+  .day-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--gridline);
+  }
+
+  .week-section-title,
+  .day-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .week-section-compiled,
+  .day-section-compiled {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .story-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .story-card {
+    display: flex;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+  }
+
+  .story-rank {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .story-body {
+    min-width: 0;
+    flex: 1;
+  }
+
+  /* Each story is its own <details> so it collapses/expands independently
+     of every other story (not an accordion) and independently of the
+     per-month <details> it's nested inside — a click on a story's own
+     <summary> only ever toggles that story's own <details>. */
+  .story-summary-line {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .story-summary-line::-webkit-details-marker {
+    display: none;
+  }
+
+  .story-summary-line::marker {
+    content: '';
+  }
+
+  .story-summary-line::before {
+    content: '▸';
+    flex: none;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    transition: transform 0.15s ease;
+  }
+
+  .story-body[open] > .story-summary-line::before {
+    transform: rotate(90deg);
+  }
+
+  .story-summary-line-text {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .story-expand {
+    margin: 10px 0 0 18px;
+  }
+
+  .story-headline {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .story-id {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .story-category {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+
+  .story-category .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cat-color, var(--text-muted));
+    flex: none;
+  }
+
+  .story-date {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin: 3px 0 0;
+  }
+
+  .story-summary {
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.55;
+    margin: 10px 0 10px;
+  }
+
+  .story-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  .story-sources a {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--gridline);
+  }
+
+  .story-sources a:hover {
+    color: var(--text-1);
+    border-bottom-color: var(--text-2);
+  }
+
+  .digest-empty {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 20px 0;
+  }
+
+  footer.page-footer {
+    margin-top: 28px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+</style>
+
+<div class="wrap">
+  <header class="page-header">
+    <h1>Weekly News Digest<span class="version-tag">v0.2.0</span></h1>
+    <div class="last-updated" id="last-updated"></div>
+  </header>
+
+  <div class="error-banner" id="error-banner" hidden>
+    <p class="error-banner-headline"><span class="dot"></span><span id="error-headline-text"></span></p>
+    <details class="error-details">
+      <summary>Show details</summary>
+      <ul id="error-list"></ul>
+    </details>
+  </div>
+
+  <div class="view-toggle" role="tablist" aria-label="Digest view">
+    <button type="button" id="tab-daily" role="tab" aria-selected="true" aria-controls="view-daily">Daily</button>
+    <button type="button" id="tab-weekly" role="tab" aria-selected="false" aria-controls="view-weekly">Weekly</button>
+  </div>
+
+  <div class="filter-group" id="search-filter-group">
+    <p class="filter-group-label">Search</p>
+    <input type="search" class="search-input" id="search-input" placeholder="Search headlines, summaries, or an id…" autocomplete="off">
+  </div>
+
+  <div class="filter-group" id="year-filter-group">
+    <p class="filter-group-label">Year</p>
+    <div class="filter-chips" id="year-filter" role="group" aria-label="Filter by year"></div>
+  </div>
+
+  <div class="filter-group" id="month-filter-group">
+    <p class="filter-group-label">Month</p>
+    <div class="filter-chips" id="month-filter" role="group" aria-label="Filter by month"></div>
+  </div>
+
+  <div class="filter-group" id="category-filter-group">
+    <p class="filter-group-label">Category</p>
+    <div class="filter-chips" id="category-filter" role="group" aria-label="Filter by category"></div>
+  </div>
+
+  <p class="filter-hint" id="filter-hint">Year and Month hide whole days; Category and Search only hide the non-matching stories within a day.</p>
+
+  <div class="filter-bar-foot">
+    <span class="filter-result-count" id="filter-result-count" aria-live="polite"></span>
+    <button type="button" class="clear-filters-btn" id="clear-filters-btn" hidden>Clear filters</button>
+  </div>
+
+  <div class="view active" id="view-daily" role="tabpanel" aria-labelledby="tab-daily" tabindex="0">
+    <div id="days-container"></div>
+  </div>
+
+  <div class="view" id="view-weekly" role="tabpanel" aria-labelledby="tab-weekly" tabindex="0">
+    <div id="weeks-container"></div>
+  </div>
+
+  <footer class="page-footer">Curated by Henry · Built by Zeke · All times Pacific.</footer>
+</div>
+
+<script src="news-data.js"></script>
+<script>
+(function () {
+  var weeksContainer = document.getElementById('weeks-container');
+  var daysContainer = document.getElementById('days-container');
+  var lastUpdatedEl = document.getElementById('last-updated');
+  var errorBanner = document.getElementById('error-banner');
+  var errorHeadlineText = document.getElementById('error-headline-text');
+  var errorList = document.getElementById('error-list');
+  var yearFilterEl = document.getElementById('year-filter');
+  var monthFilterEl = document.getElementById('month-filter');
+  var categoryFilterEl = document.getElementById('category-filter');
+  var yearFilterGroup = document.getElementById('year-filter-group');
+  var monthFilterGroup = document.getElementById('month-filter-group');
+  var categoryFilterGroup = document.getElementById('category-filter-group');
+  var clearFiltersBtn = document.getElementById('clear-filters-btn');
+  var filterResultCountEl = document.getElementById('filter-result-count');
+  var searchInputEl = document.getElementById('search-input');
+  var filterHintEl = document.getElementById('filter-hint');
+  var tabDaily = document.getElementById('tab-daily');
+  var tabWeekly = document.getElementById('tab-weekly');
+  var viewDaily = document.getElementById('view-daily');
+  var viewWeekly = document.getElementById('view-weekly');
+
+  var MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTH_NAMES_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  // Multi-select, all three start empty ("no filter" = show everything).
+  // Unlike a timeline-style filter that starts empty-on-purpose, a news
+  // digest should show everything on first load; chips only narrow it down.
+  // Shared across both tabs — a category selected while on Weekly still
+  // applies after switching to Daily, and vice versa (see renderAll below,
+  // which filters both `weeks` and `days` from this same state every pass).
+  var selectedYears = new Set();
+  var selectedMonths = new Set();
+  var selectedCategories = new Set();
+
+  // Free-text search, lower-cased/trimmed for comparison. Matches against
+  // headline + summary, case-insensitive substring — EXCEPT when the
+  // trimmed query is purely numeric (e.g. "9"), in which case it's treated
+  // as an exact match against a story's "id" instead (so "9" finds only
+  // story #9, not "19" or a headline that happens to contain "9"). Shared
+  // across both tabs, same as the chip filters above.
+  var searchQuery = '';
+
+  // Which tab is showing: 'daily' (default) or 'weekly'. Joins the other
+  // filter state in the URL hash (see parseURLState/syncURL below) so a
+  // shared link can deep-link straight into either tab with its filters
+  // intact.
+  var activeTab = 'daily';
+
+  function storyMatchesSearch(story) {
+    if (!searchQuery) return true;
+    if (/^[0-9]+$/.test(searchQuery)) {
+      return story.id !== null && String(story.id) === searchQuery;
+    }
+    var haystack = (story.headline + ' ' + story.summary).toLowerCase();
+    return haystack.indexOf(searchQuery) !== -1;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function isNonEmptyString(v) {
+    return typeof v === 'string' && v.trim().length > 0;
+  }
+
+  function isValidISO(v) {
+    if (typeof v !== 'string' || !v) return false;
+    var d = new Date(v);
+    return !isNaN(d.getTime());
+  }
+
+  function isValidMonth(v) {
+    return typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 12;
+  }
+
+  function isValidYear(v) {
+    return typeof v === 'number' && Number.isInteger(v) && v >= 1900 && v <= 9999;
+  }
+
+  function fmtDateTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return iso;
+    return d.toLocaleString('en-US', {
+      timeZone: 'America/Los_Angeles',
+      month: 'short', day: 'numeric',
+      hour: 'numeric', minute: '2-digit',
+      timeZoneName: 'short'
+    });
+  }
+
+  // Hash-based fallback color, used only for a category that somehow isn't
+  // in the canonical list built by buildCategoryColorMap below.
+  function hashColorVar(name) {
+    var hash = 0;
+    for (var i = 0; i < name.length; i++) {
+      hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+    }
+    var slot = (hash % 8) + 1;
+    return 'var(--cat-' + slot + ')';
+  }
+
+  // Category name -> categorical color slot, assigned by position in the
+  // canonical `categories` list so a chip and every badge using that
+  // category always agree, and colors stay stable as categories are
+  // appended over time (existing ones never shift slot).
+  function buildCategoryColorMap(categories) {
+    var map = {};
+    categories.forEach(function (name, i) {
+      map[name] = 'var(--cat-' + ((i % 8) + 1) + ')';
+    });
+    return map;
+  }
+
+  // ---------------------------------------------------------------------
+  // Validation — defensive parsing of the hand-edited data file. Anything
+  // malformed is dropped (with a recorded error) rather than allowed to
+  // break rendering or silently show wrong data.
+  // ---------------------------------------------------------------------
+
+  function validateStories(rawStories, weekLabel, errors) {
+    if (!Array.isArray(rawStories)) {
+      errors.push('"' + weekLabel + '": "stories" is not an array — treated as empty.');
+      return [];
+    }
+    var cleanStories = [];
+    rawStories.forEach(function (story, i) {
+      var label = '"' + weekLabel + '" stories[' + i + ']';
+
+      if (!story || typeof story !== 'object') {
+        errors.push(label + ' is not a valid object — skipped.');
+        return;
+      }
+      if (!isNonEmptyString(story.headline)) {
+        errors.push(label + ' is missing a "headline" — skipped entirely (can\'t safely render).');
+        return;
+      }
+      label = '"' + weekLabel + '" — "' + story.headline + '"';
+
+      var category = isNonEmptyString(story.category) ? story.category : 'General';
+      var date = isNonEmptyString(story.date) ? story.date : '';
+      var summary = isNonEmptyString(story.summary) ? story.summary : '';
+      if (!summary) {
+        errors.push(label + ': missing "summary" — will show blank.');
+      }
+
+      var id = (typeof story.id === 'number' && Number.isInteger(story.id) && story.id > 0) ? story.id : null;
+      if (id === null) {
+        errors.push(label + ': missing/invalid "id" (expected a positive integer) — will show without an id badge and won\'t be reachable by exact-id search.');
+      }
+
+      var rawSources = story.sources;
+      if (rawSources == null) {
+        rawSources = [];
+      } else if (!Array.isArray(rawSources)) {
+        errors.push(label + ': "sources" is not an array — treated as empty.');
+        rawSources = [];
+      }
+
+      var sources = [];
+      rawSources.forEach(function (src, j) {
+        var srcLabel = label + ' sources[' + j + ']';
+        if (!src || typeof src !== 'object' || !isNonEmptyString(src.title) || !isNonEmptyString(src.url)) {
+          errors.push(srcLabel + ' is missing "title" or "url" — skipped.');
+          return;
+        }
+        sources.push({ title: src.title, url: src.url });
+      });
+
+      cleanStories.push({
+        id: id,
+        headline: story.headline,
+        category: category,
+        date: date,
+        summary: summary,
+        sources: sources
+      });
+    });
+    return cleanStories;
+  }
+
+  function validate(data) {
+    var errors = [];
+
+    if (!data || typeof data !== 'object') {
+      errors.push('window.__NEWS_DIGEST__ is missing or not an object — is news-data.js loaded and intact?');
+      return { errors: errors, lastUpdated: null, categories: [], weeks: [], days: [] };
+    }
+
+    var lastUpdated = null;
+    if (!isValidISO(data.lastUpdated)) {
+      errors.push('Top-level "lastUpdated" is missing or not a valid ISO date.');
+    } else {
+      lastUpdated = data.lastUpdated;
+    }
+
+    if (!Array.isArray(data.weeks)) {
+      errors.push('Top-level "weeks" is missing or not an array — nothing to show.');
+      return { errors: errors, lastUpdated: lastUpdated, categories: [], weeks: [], days: [] };
+    }
+
+    var cleanWeeks = [];
+
+    data.weeks.forEach(function (week, i) {
+      var label = 'weeks[' + i + ']';
+
+      if (!week || typeof week !== 'object') {
+        errors.push(label + ' is not a valid object — skipped.');
+        return;
+      }
+      if (!isNonEmptyString(week.weekLabel)) {
+        errors.push(label + ' is missing a "weekLabel" — skipped entirely (can\'t safely render).');
+        return;
+      }
+      label = '"' + week.weekLabel + '"';
+
+      if (!isValidYear(week.year)) {
+        errors.push(label + ': missing/invalid "year" — skipped entirely (can\'t filter or sort safely).');
+        return;
+      }
+      if (!isValidMonth(week.month)) {
+        errors.push(label + ': missing/invalid "month" (must be 1-12) — skipped entirely (can\'t filter or sort safely).');
+        return;
+      }
+
+      var compiledAt = isValidISO(week.compiledAt) ? week.compiledAt : null;
+      if (!compiledAt) {
+        errors.push(label + ': missing/invalid "compiledAt" — will show blank.');
+      }
+
+      var stories = validateStories(week.stories, week.weekLabel, errors);
+
+      cleanWeeks.push({
+        weekLabel: week.weekLabel,
+        year: week.year,
+        month: week.month,
+        compiledAt: compiledAt,
+        stories: stories
+      });
+    });
+
+    // ---- Days (daily archive, powers the Daily tab) ----
+    // Same shape/validation posture as `weeks` above (year/month drive the
+    // shared Year/Month filters, compiledAt is display-only), plus a
+    // machine-sortable "date" (YYYY-MM-DD) used to sort newest-first and to
+    // detect "is this today" for the Today badge. Unlike `weeks`, a missing
+    // or malformed `days` is NOT treated as fatal — it's a newer field, and
+    // a page that hasn't been migrated yet (or has no days recorded) should
+    // still render the rest of the page normally with just an empty Daily
+    // archive, the same graceful-degradation stance the old `topToday`
+    // field used to have.
+    var cleanDays = [];
+    if (data.days != null && !Array.isArray(data.days)) {
+      errors.push('Top-level "days" is not an array — treated as empty (Daily tab will be empty).');
+    } else if (Array.isArray(data.days)) {
+      data.days.forEach(function (day, i) {
+        var label = 'days[' + i + ']';
+
+        if (!day || typeof day !== 'object') {
+          errors.push(label + ' is not a valid object — skipped.');
+          return;
+        }
+        if (!isNonEmptyString(day.dayLabel)) {
+          errors.push(label + ' is missing a "dayLabel" — skipped entirely (can\'t safely render).');
+          return;
+        }
+        label = '"' + day.dayLabel + '"';
+
+        if (!isNonEmptyString(day.date) || !isValidISO(day.date)) {
+          errors.push(label + ': missing/invalid "date" (expected "YYYY-MM-DD") — skipped entirely (can\'t sort or identify safely).');
+          return;
+        }
+        if (!isValidYear(day.year)) {
+          errors.push(label + ': missing/invalid "year" — skipped entirely (can\'t filter or sort safely).');
+          return;
+        }
+        if (!isValidMonth(day.month)) {
+          errors.push(label + ': missing/invalid "month" (must be 1-12) — skipped entirely (can\'t filter or sort safely).');
+          return;
+        }
+
+        var compiledAt = isValidISO(day.compiledAt) ? day.compiledAt : null;
+        if (!compiledAt) {
+          errors.push(label + ': missing/invalid "compiledAt" — will show blank.');
+        }
+
+        var stories = validateStories(day.stories, day.dayLabel, errors);
+
+        cleanDays.push({
+          dayLabel: day.dayLabel,
+          date: day.date,
+          year: day.year,
+          month: day.month,
+          compiledAt: compiledAt,
+          stories: stories
+        });
+      });
+    }
+
+    // ---- Canonical category list, plus a color map built from it ----
+    // Start from the hand-authored top-level list (its order is the chip
+    // display order); then union in any category actually used by a story
+    // but missing from that list, so a story is never unfilterable just
+    // because the registry wasn't updated first.
+    var categories = [];
+    if (Array.isArray(data.categories) && data.categories.length > 0 && data.categories.every(isNonEmptyString)) {
+      categories = data.categories.slice();
+    } else {
+      errors.push('Top-level "categories" is missing or invalid — Category filter will only include categories found in story data.');
+    }
+
+    var seen = {};
+    categories.forEach(function (c) { seen[c] = true; });
+    var extraFound = [];
+    var allStoryLists = cleanWeeks.map(function (w) { return w.stories; })
+      .concat(cleanDays.map(function (d) { return d.stories; }));
+    allStoryLists.forEach(function (stories) {
+      stories.forEach(function (story) {
+        if (!seen[story.category]) {
+          seen[story.category] = true;
+          extraFound.push(story.category);
+        }
+      });
+    });
+    if (extraFound.length > 0 && categories.length > 0) {
+      errors.push('Categories used in stories but missing from the top-level "categories" list (auto-added to the filter): ' + extraFound.join(', ') + '.');
+    }
+    categories = categories.concat(extraFound.sort());
+
+    var colorMap = buildCategoryColorMap(categories);
+    allStoryLists.forEach(function (stories) {
+      stories.forEach(function (story) {
+        story.colorVar = colorMap[story.category] || hashColorVar(story.category);
+      });
+    });
+
+    return { errors: errors, lastUpdated: lastUpdated, categories: categories, weeks: cleanWeeks, days: cleanDays };
+  }
+
+  // ---------------------------------------------------------------------
+  // Rendering
+  // ---------------------------------------------------------------------
+
+  // Each story renders as its own <details>/<summary> so it collapses and
+  // expands independently of every other story on the page (not an
+  // accordion — opening one never closes another) and independently of the
+  // per-month <details> it's nested inside (a click only ever bubbles to
+  // the nearest ancestor <details>, which is the story's own). Collapsed by
+  // default so the archive reads as a scannable list of ranked
+  // headlines+dates first; the rank number stays outside the <details> so
+  // it's always visible whether the story is expanded or not.
+  function renderStory(story, idx) {
+    var li = document.createElement('li');
+    li.className = 'story-card';
+
+    var sourcesHtml = story.sources.map(function (s) {
+      return '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.title) + '</a>';
+    }).join('');
+
+    li.innerHTML =
+      '<div class="story-rank">' + (idx + 1) + '</div>' +
+      '<details class="story-body">' +
+        '<summary class="story-summary-line">' +
+          '<div class="story-summary-line-text">' +
+            '<h3 class="story-headline">' + (story.id !== null ? '<span class="story-id">#' + story.id + '</span> ' : '') + escapeHtml(story.headline) + '</h3>' +
+            (story.date ? '<p class="story-date">' + escapeHtml(story.date) + '</p>' : '') +
+          '</div>' +
+        '</summary>' +
+        '<div class="story-expand">' +
+          '<span class="story-category" style="--cat-color:' + story.colorVar + '"><span class="dot"></span>' + escapeHtml(story.category) + '</span>' +
+          (story.summary ? '<p class="story-summary">' + escapeHtml(story.summary) + '</p>' : '') +
+          (sourcesHtml ? '<div class="story-sources">' + sourcesHtml + '</div>' : '') +
+        '</div>' +
+      '</details>';
+    return li;
+  }
+
+  // "Is this day today" check, compared in Pacific time (the footer already
+  // says "All times Pacific", and Henry's data is authored in Pacific) —
+  // formatted via the en-CA locale, which conveniently produces "YYYY-MM-DD"
+  // directly, so it compares straight against a Day's "date" field with no
+  // parsing needed on either side.
+  function todayDateStringPacific() {
+    return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  }
+
+  // `stories` is the already-filtered list for this day (Year/Month/
+  // Category/Search all apply to days now — see renderAll below; unlike the
+  // old `topToday`, a day is a regular filterable archive entry, not a
+  // special case). Rank badges number 1..N of whatever's actually being
+  // shown. `isToday` drives the inline "Today" badge that replaced the old
+  // pinned "Top Stories Today" section.
+  function renderDaySection(day, stories, isToday) {
+    var section = document.createElement('section');
+    section.className = 'day-section';
+
+    var head = document.createElement('div');
+    head.className = 'day-section-head';
+    head.innerHTML =
+      '<h2 class="day-section-title">' + (isToday ? '<span class="today-badge">Today</span>' : '') +
+        escapeHtml(day.dayLabel) + '</h2>' +
+      (day.compiledAt ? '<span class="day-section-compiled">Compiled ' + escapeHtml(fmtDateTime(day.compiledAt)) + '</span>' : '');
+    section.appendChild(head);
+
+    if (stories.length === 0) {
+      var empty = document.createElement('p');
+      empty.className = 'digest-empty';
+      empty.textContent = day.stories.length === 0
+        ? 'No stories recorded for this day.'
+        : 'No stories on this day match the selected categories or search.';
+      section.appendChild(empty);
+    } else {
+      var list = document.createElement('ol');
+      list.className = 'story-list';
+      stories.forEach(function (story, idx) {
+        list.appendChild(renderStory(story, idx));
+      });
+      section.appendChild(list);
+    }
+
+    return section;
+  }
+
+  // `stories` is the already-category-and-search-filtered list for this week
+  // (may be the full week.stories when neither filter is active) — rank
+  // badges number 1..N of whatever's actually being shown, not the original
+  // list.
+  function renderWeekSection(week, stories) {
+    var section = document.createElement('section');
+    section.className = 'week-section';
+
+    var head = document.createElement('div');
+    head.className = 'week-section-head';
+    head.innerHTML =
+      '<h2 class="week-section-title">Week of ' + escapeHtml(week.weekLabel) + '</h2>' +
+      (week.compiledAt ? '<span class="week-section-compiled">Compiled ' + escapeHtml(fmtDateTime(week.compiledAt)) + '</span>' : '');
+    section.appendChild(head);
+
+    if (stories.length === 0) {
+      var empty = document.createElement('p');
+      empty.className = 'digest-empty';
+      empty.textContent = week.stories.length === 0
+        ? 'No stories recorded for this week.'
+        : 'No stories in this week match the selected categories or search.';
+      section.appendChild(empty);
+    } else {
+      var list = document.createElement('ol');
+      list.className = 'story-list';
+      stories.forEach(function (story, idx) {
+        list.appendChild(renderStory(story, idx));
+      });
+      section.appendChild(list);
+    }
+
+    return section;
+  }
+
+  // ---------------------------------------------------------------------
+  // Filter chips — Year/Month are built from whatever actually appears in
+  // the data, so those chip sets grow on their own as new weeks get added.
+  // Category chips come from the canonical `categories` list (already
+  // unioned with any extra categories found in stories — see validate()).
+  // ---------------------------------------------------------------------
+
+  // Year/Month chip options are built from whichever entries (weeks + days
+  // combined) actually exist in the data, since the filter bar is shared
+  // across both tabs — a year/month that only appears in `days` (or only in
+  // `weeks`) still needs to be selectable regardless of which tab is active.
+  function renderFilterChips(allWeeks, allDays, categories) {
+    var allDated = allWeeks.concat(allDays);
+    var years = Array.from(new Set(allDated.map(function (w) { return w.year; })))
+      .sort(function (a, b) { return b - a; });
+    var months = Array.from(new Set(allDated.map(function (w) { return w.month; })))
+      .sort(function (a, b) { return a - b; });
+
+    yearFilterGroup.hidden = years.length === 0;
+    monthFilterGroup.hidden = months.length === 0;
+    categoryFilterGroup.hidden = categories.length === 0;
+    filterHintEl.hidden = years.length === 0 && months.length === 0 && categories.length === 0;
+
+    yearFilterEl.innerHTML = '';
+    years.forEach(function (year) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-chip';
+      btn.setAttribute('aria-pressed', String(selectedYears.has(year)));
+      btn.textContent = String(year);
+      btn.addEventListener('click', function () {
+        if (selectedYears.has(year)) selectedYears.delete(year);
+        else selectedYears.add(year);
+        renderAll();
+      });
+      yearFilterEl.appendChild(btn);
+    });
+
+    monthFilterEl.innerHTML = '';
+    months.forEach(function (month) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-chip';
+      btn.setAttribute('aria-pressed', String(selectedMonths.has(month)));
+      btn.textContent = MONTH_NAMES[month - 1];
+      btn.addEventListener('click', function () {
+        if (selectedMonths.has(month)) selectedMonths.delete(month);
+        else selectedMonths.add(month);
+        renderAll();
+      });
+      monthFilterEl.appendChild(btn);
+    });
+
+    var colorMap = buildCategoryColorMap(categories);
+    categoryFilterEl.innerHTML = '';
+    categories.forEach(function (category) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-chip';
+      btn.style.setProperty('--chip-color', colorMap[category]);
+      btn.setAttribute('aria-pressed', String(selectedCategories.has(category)));
+      btn.innerHTML = '<span class="dot"></span>' + escapeHtml(category);
+      btn.addEventListener('click', function () {
+        if (selectedCategories.has(category)) selectedCategories.delete(category);
+        else selectedCategories.add(category);
+        renderAll();
+      });
+      categoryFilterEl.appendChild(btn);
+    });
+  }
+
+  clearFiltersBtn.addEventListener('click', function () {
+    selectedYears.clear();
+    selectedMonths.clear();
+    selectedCategories.clear();
+    searchQuery = '';
+    searchInputEl.value = '';
+    renderAll();
+  });
+
+  searchInputEl.addEventListener('input', function () {
+    searchQuery = searchInputEl.value.trim().toLowerCase();
+    renderAll();
+  });
+
+  // ---------------------------------------------------------------------
+  // URL state — the active tab, Year/Month/Category selections, and the
+  // search query are all mirrored into the URL hash so a link can be shared
+  // and reproduce the same view (right down to which tab it opens on).
+  // Uses replaceState (not pushState) on every change so toggling
+  // filters/tabs never spams browser back-history — the URL just reflects
+  // current state, it doesn't create navigable history entries.
+  //
+  // Known limitation: category names are joined with commas in the "c"
+  // param; a category containing a literal comma would round-trip wrong.
+  // None of the canonical categories do today, so this is left as-is
+  // rather than over-engineered for a case that doesn't exist.
+  // ---------------------------------------------------------------------
+
+  function parseURLState() {
+    var hash = window.location.hash.replace(/^#/, '');
+    if (!hash) return;
+    var params = new URLSearchParams(hash);
+
+    var t = params.get('t');
+    if (t === 'weekly') {
+      activeTab = 'weekly';
+    }
+
+    var y = params.get('y');
+    if (y) {
+      y.split(',').forEach(function (v) {
+        var n = parseInt(v, 10);
+        if (!isNaN(n)) selectedYears.add(n);
+      });
+    }
+
+    var m = params.get('m');
+    if (m) {
+      m.split(',').forEach(function (v) {
+        var n = parseInt(v, 10);
+        if (!isNaN(n)) selectedMonths.add(n);
+      });
+    }
+
+    var c = params.get('c');
+    if (c) {
+      c.split(',').forEach(function (v) {
+        if (v) selectedCategories.add(v);
+      });
+    }
+
+    var q = params.get('q');
+    if (q) {
+      searchQuery = q.toLowerCase();
+      searchInputEl.value = q;
+    }
+  }
+
+  function syncURL() {
+    var params = new URLSearchParams();
+    if (activeTab === 'weekly') params.set('t', 'weekly');
+    if (selectedYears.size > 0) params.set('y', Array.from(selectedYears).join(','));
+    if (selectedMonths.size > 0) params.set('m', Array.from(selectedMonths).join(','));
+    if (selectedCategories.size > 0) params.set('c', Array.from(selectedCategories).join(','));
+    if (searchQuery) params.set('q', searchQuery);
+
+    var hash = params.toString();
+    var newUrl = window.location.pathname + window.location.search + (hash ? '#' + hash : '');
+    history.replaceState(null, '', newUrl);
+  }
+
+  // ---------------------------------------------------------------------
+  // Full render pass
+  // ---------------------------------------------------------------------
+
+  var validated = { errors: [], lastUpdated: null, categories: [], weeks: [], days: [] };
+
+  // Groups already-sorted (newest-first) dated entries into consecutive
+  // runs sharing the same year+month — used for both the Weekly archive
+  // (weeks) and the Daily archive (days), which group identically. Works
+  // the same whether there's 1 entry or 50: a single group just renders as
+  // one open <details>.
+  function groupIntoMonths(sortedEntries, getYear, getMonth) {
+    var groups = [];
+    sortedEntries.forEach(function (entry) {
+      var year = getYear(entry), month = getMonth(entry);
+      var key = year + '-' + month;
+      var lastGroup = groups[groups.length - 1];
+      if (!lastGroup || lastGroup.key !== key) {
+        groups.push({ key: key, year: year, month: month, entries: [entry] });
+      } else {
+        lastGroup.entries.push(entry);
+      }
+    });
+    return groups;
+  }
+
+  // Renders `groups` (from groupIntoMonths) into `container` as collapsible
+  // per-month <details> sections — most recent month open by default,
+  // older months collapsed. Same rule for both the Weekly and Daily
+  // archives; `countNounSingular`/`countNounPlural` label the per-group
+  // count ("week"/"weeks" or "day"/"days").
+  function renderMonthGroups(container, groups, countNounSingular, countNounPlural, renderEntrySectionFn) {
+    groups.forEach(function (group, groupIdx) {
+      var details = document.createElement('details');
+      details.className = 'month-group';
+      if (groupIdx === 0) details.open = true;
+
+      var summary = document.createElement('summary');
+      summary.className = 'month-group-summary';
+      var count = group.entries.length;
+      var noun = count !== 1 ? countNounPlural : countNounSingular;
+      summary.innerHTML = MONTH_NAMES_FULL[group.month - 1] + ' ' + group.year +
+        ' <span class="month-group-count">· ' + count + ' ' + noun + '</span>';
+      details.appendChild(summary);
+
+      group.entries.forEach(function (entry) {
+        details.appendChild(renderEntrySectionFn(entry));
+      });
+
+      container.appendChild(details);
+    });
+  }
+
+  // The shared filter-hint / result-count strip's text depends on which tab
+  // is active (the archive granularity it's describing). renderAll() below
+  // recomputes these on every pass; showView() re-applies them on a bare
+  // tab switch (no filter change) without needing a full re-render.
+  var lastDisplayWeeks = [];
+  var lastDisplayDays = [];
+  var lastTotalWeeksCount = 0;
+  var lastTotalDaysCount = 0;
+  var lastHasActiveFilter = false;
+
+  function applyTabChrome() {
+    if (activeTab === 'daily') {
+      filterHintEl.textContent = 'Year and Month hide whole days; Category and Search only hide the non-matching stories within a day.';
+      var totalDayStories = lastDisplayDays.reduce(function (n, entry) { return n + entry.stories.length; }, 0);
+      if (lastTotalDaysCount === 0) {
+        filterResultCountEl.textContent = '';
+      } else if (lastHasActiveFilter) {
+        filterResultCountEl.textContent = lastDisplayDays.length + ' day' + (lastDisplayDays.length !== 1 ? 's' : '') +
+          ' · ' + totalDayStories + ' stor' + (totalDayStories !== 1 ? 'ies' : 'y');
+      } else {
+        filterResultCountEl.textContent = lastTotalDaysCount + ' day' + (lastTotalDaysCount !== 1 ? 's' : '') + ' total';
+      }
+    } else {
+      filterHintEl.textContent = 'Year and Month hide whole weeks; Category and Search only hide the non-matching stories within a week.';
+      var totalWeekStories = lastDisplayWeeks.reduce(function (n, entry) { return n + entry.stories.length; }, 0);
+      if (lastTotalWeeksCount === 0) {
+        filterResultCountEl.textContent = '';
+      } else if (lastHasActiveFilter) {
+        filterResultCountEl.textContent = lastDisplayWeeks.length + ' week' + (lastDisplayWeeks.length !== 1 ? 's' : '') +
+          ' · ' + totalWeekStories + ' stor' + (totalWeekStories !== 1 ? 'ies' : 'y');
+      } else {
+        filterResultCountEl.textContent = lastTotalWeeksCount + ' week' + (lastTotalWeeksCount !== 1 ? 's' : '') + ' total';
+      }
+    }
+  }
+
+  // Switches the visible panel + updates tab chrome/URL. Does NOT re-filter
+  // or re-render either archive's content — both panels are already kept
+  // up to date by every renderAll() pass regardless of which one is
+  // visible, so a bare tab switch is just a visibility + text toggle.
+  function showView(name) {
+    activeTab = name;
+    var showDaily = name === 'daily';
+    viewDaily.classList.toggle('active', showDaily);
+    viewWeekly.classList.toggle('active', !showDaily);
+    tabDaily.setAttribute('aria-selected', String(showDaily));
+    tabWeekly.setAttribute('aria-selected', String(!showDaily));
+    applyTabChrome();
+    syncURL();
+  }
+
+  function renderAll() {
+    // ---- Error banner ----
+    errorList.innerHTML = '';
+    if (validated.errors.length > 0) {
+      errorBanner.hidden = false;
+      errorHeadlineText.textContent = 'news-data.js has ' + validated.errors.length +
+        ' issue' + (validated.errors.length > 1 ? 's' : '') + ' — showing best-effort data below.';
+      validated.errors.forEach(function (msg) {
+        var li = document.createElement('li');
+        li.textContent = msg;
+        errorList.appendChild(li);
+      });
+    } else {
+      errorBanner.hidden = true;
+    }
+
+    lastUpdatedEl.textContent = validated.lastUpdated ? 'Updated ' + fmtDateTime(validated.lastUpdated) : '';
+
+    renderFilterChips(validated.weeks, validated.days, validated.categories);
+
+    var hasActiveFilter = selectedYears.size > 0 || selectedMonths.size > 0 || selectedCategories.size > 0 || !!searchQuery;
+    clearFiltersBtn.hidden = !hasActiveFilter;
+    lastHasActiveFilter = hasActiveFilter;
+
+    // Year/Month narrow which weeks/days are in play at all. Category and
+    // Search narrow within an entry's story list instead — an entry can mix
+    // categories (or partially match a search term), so selecting a
+    // category or typing a search term shouldn't hide an otherwise-matching
+    // week/day, just the non-matching stories in it. Applied identically to
+    // both `weeks` and `days` from the one shared filter state (see the
+    // selectedYears/selectedMonths/selectedCategories/searchQuery
+    // declarations above).
+    var narrowingStoriesWithinEntry = selectedCategories.size > 0 || !!searchQuery;
+
+    function filterAndSort(entries) {
+      var sorted = entries.slice().sort(function (a, b) {
+        if (a.year !== b.year) return b.year - a.year;
+        if (a.month !== b.month) return b.month - a.month;
+        return new Date(b.compiledAt || 0) - new Date(a.compiledAt || 0);
+      });
+      return sorted
+        .filter(function (e) {
+          var yearOk = selectedYears.size === 0 || selectedYears.has(e.year);
+          var monthOk = selectedMonths.size === 0 || selectedMonths.has(e.month);
+          return yearOk && monthOk;
+        })
+        .map(function (e) {
+          var stories = e.stories.filter(function (s) {
+            var catOk = selectedCategories.size === 0 || selectedCategories.has(s.category);
+            return catOk && storyMatchesSearch(s);
+          });
+          return { entry: e, stories: stories };
+        })
+        .filter(function (result) {
+          // Keep an entry with zero stories only when neither Category nor
+          // Search is narrowing (that's a legitimately empty week/day, not
+          // a filtered-out one).
+          return !narrowingStoriesWithinEntry || result.stories.length > 0;
+        });
+    }
+
+    // ---- Weekly archive ----
+    var displayWeeks = filterAndSort(validated.weeks);
+    lastDisplayWeeks = displayWeeks;
+    lastTotalWeeksCount = validated.weeks.length;
+
+    weeksContainer.innerHTML = '';
+    if (validated.weeks.length === 0) {
+      weeksContainer.innerHTML = '<p class="digest-empty">No digests yet.</p>';
+    } else if (displayWeeks.length === 0) {
+      weeksContainer.innerHTML = '<p class="digest-empty">No weeks match the selected filters.</p>';
+    } else {
+      var weekGroups = groupIntoMonths(displayWeeks,
+        function (r) { return r.entry.year; }, function (r) { return r.entry.month; });
+      renderMonthGroups(weeksContainer, weekGroups, 'week', 'weeks', function (r) {
+        return renderWeekSection(r.entry, r.stories);
+      });
+    }
+
+    // ---- Daily archive ----
+    // Grouped by month same as the weekly archive above — days accumulate
+    // faster than weeks (~30/month vs ~4/month), so the collapsible
+    // per-month grouping matters even more here. The most recent day
+    // (newest-first within the open current-month group) is where "today"
+    // naturally surfaces — no separate pinned section needed; it just gets
+    // a "Today" badge inline when its date matches today's actual date.
+    var displayDays = filterAndSort(validated.days);
+    lastDisplayDays = displayDays;
+    lastTotalDaysCount = validated.days.length;
+    var todayStr = todayDateStringPacific();
+
+    daysContainer.innerHTML = '';
+    if (validated.days.length === 0) {
+      daysContainer.innerHTML = '<p class="digest-empty">No daily digests yet.</p>';
+    } else if (displayDays.length === 0) {
+      daysContainer.innerHTML = '<p class="digest-empty">No days match the selected filters.</p>';
+    } else {
+      var dayGroups = groupIntoMonths(displayDays,
+        function (r) { return r.entry.year; }, function (r) { return r.entry.month; });
+      renderMonthGroups(daysContainer, dayGroups, 'day', 'days', function (r) {
+        return renderDaySection(r.entry, r.stories, r.entry.date === todayStr);
+      });
+    }
+
+    applyTabChrome();
+    syncURL();
+  }
+
+  tabDaily.addEventListener('click', function () { showView('daily'); });
+  tabWeekly.addEventListener('click', function () { showView('weekly'); });
+
+  parseURLState();
+  validated = validate(window.__NEWS_DIGEST__);
+  renderAll();
+  showView(activeTab);
+})();
+</script>
