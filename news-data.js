@@ -92,8 +92,8 @@
 //                                muted "#N" token) so it's visible before a story is expanded, and
 //                                also usable as an exact-match search term (a purely numeric search
 //                                query matches a story's id exactly, e.g. "9" finds only id 9, not
-//                                19 or 9-something). Highest id assigned so far: 13 — the next new
-//                                story (whether appended to `days` or `weeks`) should be 14, unless
+//                                19 or 9-something). Highest id assigned so far: 18 — the next new
+//                                story (whether appended to `days` or `weeks`) should be 19, unless
 //                                it's a duplicate of an existing story per the convention above.
 // @property {string} headline   Short headline.
 // @property {string} category   One of the top-level `categories` values (see note above).
@@ -105,9 +105,73 @@
 // @property {string} title  Outlet/article title.
 // @property {string} url    Link to the source.
 window.__NEWS_DIGEST__ = {
-  lastUpdated: "2026-07-13T09:00:00-07:00",
+  lastUpdated: "2026-07-17T09:00:00-07:00",
   categories: ["Congress", "White House", "National Guard", "Army", "Elections", "Foreign Policy"],
   days: [
+    {
+      dayLabel: "July 17, 2026",
+      date: "2026-07-17",
+      year: 2026,
+      month: 7,
+      compiledAt: "2026-07-17T09:00:00-07:00",
+      stories: [
+        {
+          id: 14,
+          headline: "U.S. expands strikes on Iran, hits bridges near Bandar Abbas; Iran retaliates against Gulf allies",
+          category: "Foreign Policy",
+          date: "July 17, 2026",
+          summary: "U.S. airstrikes hit bridges and a maritime control tower in Iran's Hormozgan province overnight, part of an expanding campaign to pressure Tehran over its chokehold on the Strait of Hormuz; Iranian officials say the strikes killed at least seven people. Iran's Revolutionary Guard retaliated Friday with missile and drone attacks on Kuwait, Bahrain and Oman.",
+          sources: [
+            { title: "U.S. strikes bridges in Iran; Tehran targets U.S. bases in the Gulf | NPR", url: "https://www.npr.org/2026/07/17/g-s1-134158/us-iran-war-updates" },
+            { title: "U.S. strikes bridges around key port in Iran, expanding campaign in battle over Hormuz | NBC News", url: "https://www.nbcnews.com/world/iran/us-strikes-bridges-iran-port-hormuz-bandar-abbas-syria-rcna587959" }
+          ]
+        },
+        {
+          id: 15,
+          headline: "Trump revives 2020 election-fraud claims in primetime speech; DHS threatens state officials",
+          category: "Elections",
+          date: "July 16, 2026",
+          summary: "In a primetime address, Trump resurrected debunked 2020 election-fraud claims and pushed Congress to pass the SAVE America Act, citing unverified claims of foreign interference and non-citizen voting. Hours later, DHS Secretary Markwayne Mullin threatened election officials in all 50 states with fines and possible prison time if they don't submit voter rolls to a federal database for citizenship checks.",
+          sources: [
+            { title: "Trump DHS using unverified figures to attack election officials on non-citizen voting | CNN", url: "https://www.cnn.com/2026/07/17/politics/election-officials-voting-mullin-save" },
+            { title: "DHS Secretary Mullin threatens to prosecute election chiefs who refuse voter roll demands | Democracy Docket", url: "https://www.democracydocket.com/news-alerts/homeland-security-mullin-threaten-state-election-officials-voter-registration-save/" }
+          ]
+        },
+        {
+          id: 16,
+          headline: "House Budget Committee advances $95B GOP reconciliation package with $60B for Pentagon",
+          category: "Congress",
+          date: "July 16, 2026",
+          summary: "The House Budget Committee voted 20-14 along party lines to advance a 'Reconciliation 3.0' budget blueprint totaling $95 billion, including up to $60 billion for the Armed Services Committee tied to Iran-war costs, $13 billion for intelligence, and $12 billion in farm aid. The package adds no offsets to the deficit and still needs full House and Senate passage.",
+          sources: [
+            { title: "US House panel approves $95B GOP-only budget blueprint | Kansas Press Association", url: "https://kspress.com/news/2026/07/16/us-house-panel-approves-95b-gop-only-budget-blueprint" },
+            { title: "House GOP's $95 billion budget reconciliation proposal hits Senate buzzsaw | The Hill", url: "https://thehill.com/homenews/senate/5972968-house-gop-plans-95b-package/" }
+          ]
+        },
+        {
+          id: 17,
+          headline: "Trump's DNI pick Jay Clayton won't say Biden won the 2020 election at confirmation hearing",
+          category: "Congress",
+          date: "July 15, 2026",
+          summary: "At his Senate Intelligence Committee confirmation hearing, Trump's nominee for Director of National Intelligence, Jay Clayton, repeatedly declined to directly affirm that Biden won the 2020 election, saying only \"I am not an election denier. Joe Biden was certified.\" Sen. Jon Ossoff (D-Ga.) called the answer \"disqualifying\"; the committee is expected to vote on the nomination next week.",
+          sources: [
+            { title: "Trump's pick to head national intelligence, Jay Clayton, won't tell senators Biden won the 2020 election | CNBC", url: "https://www.cnbc.com/2026/07/15/trump-dni-jay-clayton-senate-2020-election.html" },
+            { title: "Democrats question Jay Clayton on Trump's election claims during DNI hearing | The Hill", url: "https://thehill.com/homenews/senate/5969950-jay-clayton-dni-confirmation-hearing/" }
+          ]
+        },
+        {
+          id: 18,
+          headline: "Trump defends ICE agents after enforcement operations leave three men dead in a week",
+          category: "White House",
+          date: "July 15, 2026",
+          summary: "Trump publicly defended ICE agents after a surge in enforcement activity led to three deaths within about a week, including fatal shootings of Lorenzo Salgado Araujo in Houston and Johan Sebastián Durán Guerrero in Biddeford, Maine — neither of whom was the target of the operations — plus a Florida man struck and killed by a truck while fleeing agents. None of the agents involved in the shootings were wearing body cameras.",
+          sources: [
+            { title: "ICE shootings in Biddeford, Maine, and Houston spark outcry | CNN", url: "https://www.cnn.com/2026/07/14/us/live-news/ice-shootings-maine-houston" },
+            { title: "Trump defends ICE agents after enforcement surge led to three deaths", url: "https://thedailyrecord.com/2026/07/15/trump-defends-ice-traffic-stops-after-deaths/" }
+          ]
+        }
+      ]
+    },
     {
       dayLabel: "July 13, 2026",
       date: "2026-07-13",
